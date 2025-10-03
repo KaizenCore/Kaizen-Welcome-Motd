@@ -1,0 +1,69 @@
+name: KaizenWelcome
+version: '1.0'
+main: kaizen.core.kaizenWelcome.KaizenWelcome
+api-version: '1.21'
+prefix: Kwelcome
+load: STARTUP
+authors: [ Timiliris_420 ]
+description: let's customize and improve the welcome message mechanic
+
+commands:
+  kwelcome:
+    description: Main KaizenWelcome command
+    usage: /<command> [reload|gui|set|preview]
+    aliases: [kw, welcome]
+    permission: kwelcome.command
+
+permissions:
+  kwelcome.admin:
+    description: Grants all KaizenWelcome permissions
+    default: op
+    children:
+      kwelcome.view: true
+      kwelcome.edit: true
+      kwelcome.gui: true
+      kwelcome.gui.edit: true
+      kwelcome.reload: true
+      kwelcome.command: true
+      kwelcome.command.set: true
+      kwelcome.command.preview: true
+
+  kwelcome.view:
+    description: Allows viewing welcome messages
+    default: true
+
+  kwelcome.edit:
+    description: Allows editing configuration
+    default: op
+
+  kwelcome.gui:
+    description: Allows opening the configuration GUI
+    default: op
+
+  kwelcome.gui.edit:
+    description: Allows editing through the GUI
+    default: op
+
+  kwelcome.reload:
+    description: Allows reloading the plugin configuration
+    default: op
+
+  kwelcome.command:
+    description: Allows using the main command
+    default: true
+
+  kwelcome.command.set:
+    description: Allows setting configuration values
+    default: op
+
+  kwelcome.command.preview:
+    description: Allows previewing messages
+    default: true
+
+  kwelcome.group.vip:
+    description: VIP welcome message group
+    default: false
+
+  kwelcome.group.staff:
+    description: Staff welcome message group
+    default: false

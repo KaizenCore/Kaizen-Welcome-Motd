@@ -1,0 +1,362 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                        KaizenWelcome Configuration                        ║
+# ║                    Advanced Welcome & MOTD Customization                  ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+#
+# Plugin Version: 1.0
+# Authors: Kaizen Development Team
+# Documentation: https://github.com/yourusername/KaizenWelcome
+#
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                           QUICK START GUIDE                               │
+# └───────────────────────────────────────────────────────────────────────────┘
+#
+# 1. Configure your messages using MiniMessage formatting (see below)
+# 2. Use /kwelcome gui to access the in-game configuration menu
+# 3. Use /kwelcome reload to reload the configuration
+# 4. Use /kwelcome preview to test your messages
+#
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                        MINIMESSAGE FORMATTING                             │
+# └───────────────────────────────────────────────────────────────────────────┘
+#
+# Full documentation: https://docs.advntr.dev/minimessage/format.html
+#
+# Basic Tags:
+#   <bold>text</bold>          - Bold text
+#   <italic>text</italic>      - Italic text
+#   <underlined>text</u>       - Underlined text
+#   <strikethrough>text</st>   - Strikethrough text
+#   <obfuscated>text</obf>     - Obfuscated/magic text
+#
+# Colors:
+#   <red>text</red>            - Named colors (red, blue, green, gold, etc.)
+#   <#FF5555>text</#FF5555>    - Hex colors (use any hex code)
+#   <color:#FF5555>text</color> - Alternative hex color format
+#
+# Gradients:
+#   <gradient:red:blue>text</gradient>              - Two-color gradient
+#   <gradient:#FF0000:#0000FF>text</gradient>       - Hex color gradient
+#   <gradient:red:yellow:green>text</gradient>      - Multi-color gradient
+#   <gradient:rainbow>text</gradient>               - Use preset gradients
+#
+# Hover Events:
+#   <hover:show_text:'Hover text'>Main text</hover>
+#
+# Click Events:
+#   <click:run_command:'/help'>Click me!</click>
+#   <click:suggest_command:'/msg '>Message</click>
+#   <click:open_url:'https://example.com'>Link</click>
+#
+# Combined Example:
+#   <gradient:gold:yellow><bold>Welcome!</bold></gradient>
+#   <hover:show_text:'<rainbow>Fancy hover!'><gradient:#FF69B4:#FFB6C1>Click me!</gradient></hover>
+#
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                          AVAILABLE PLACEHOLDERS                           │
+# └───────────────────────────────────────────────────────────────────────────┘
+#
+# %player%         - Player's username
+# %displayname%    - Player's display name (may include colors/formatting)
+# %join_count%     - Number of times this player has joined
+# %total_players%  - Total unique players who have joined the server
+# %online%         - Current online player count
+# %max%            - Maximum player slots
+# %world%          - Player's current world name
+# %time%           - Current server time
+#
+# Example: "Welcome <gradient:aqua:blue>%player%</gradient>! You've joined <gold>%join_count%</gold> times!"
+#
+# ═══════════════════════════════════════════════════════════════════════════
+#                         CONFIGURATION SECTIONS
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                      STANDARD WELCOME MESSAGES                            │
+# │  Shown to all players when they join (unless overridden by first-join)   │
+# └───────────────────────────────────────────────────────────────────────────┘
+welcome:
+  # Enable/disable standard welcome messages
+  enabled: true
+
+  # Delay before showing welcome message (in ticks, 20 ticks = 1 second)
+  # Useful to ensure the player has fully loaded in
+  delay: 20
+
+  # How to select messages when multiple are configured
+  # RANDOM     - Pick a random message each time
+  # SEQUENTIAL - Cycle through messages in order
+  # FIRST_ONLY - Always use the first message
+  selection-mode: RANDOM
+
+  # Where to display the welcome message
+  display:
+    chat: true      # Show in chat window
+    title: true     # Show as title/subtitle overlay
+    subtitle: true  # Show subtitle with title
+    actionbar: false # Show in action bar (above hotbar)
+
+  # Sound effect configuration
+  sound:
+    enabled: true
+    type: ENTITY_PLAYER_LEVELUP  # See Bukkit Sound enum for all options
+    volume: 1.0                  # 0.0 to 1.0 (quiet to loud)
+    pitch: 1.0                   # 0.5 to 2.0 (low to high)
+
+  # Chat messages (multiple messages will rotate based on selection-mode)
+  messages:
+    - type: CHAT
+      content:
+        - ""
+        - "<gradient:gold:yellow:gold>⭐ Welcome to the Server! ⭐</gradient>"
+        - "<gradient:#FF69B4:#FFB6C1>Hello, %player%!</gradient>"
+        - "<gray>You are player <gradient:aqua:blue>#%join_count%</gradient> to join!"
+        - ""
+
+    - type: CHAT
+      content:
+        - ""
+        - "<gradient:rainbow>✨ Welcome Back %player%! ✨</gradient>"
+        - "<gradient:#00ff87:#60efff>Enjoy your stay on our server!</gradient>"
+        - ""
+
+  # Title messages (shown as large text overlay)
+  title-messages:
+    - title: "<gradient:gold:yellow>Welcome!</gradient>"
+      subtitle: "<gradient:#FF69B4:#FFB6C1>%player%</gradient>"
+      fade-in: 10   # Ticks to fade in (10 = 0.5 seconds)
+      stay: 70      # Ticks to stay on screen (70 = 3.5 seconds)
+      fade-out: 20  # Ticks to fade out (20 = 1 second)
+
+    - title: "<gradient:rainbow>Hello There!</gradient>"
+      subtitle: "<gray>Good to see you </gray><gradient:aqua:blue>%player%</gradient>"
+      fade-in: 10
+      stay: 70
+      fade-out: 20
+
+  # Action bar messages (shown above hotbar)
+  actionbar-messages:
+    - "<gradient:#008000:#00FF00>Welcome to the server, %player%!</gradient>"
+    - "<gradient:gold:yellow>Glad to have you here!</gradient>"
+
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                      FIRST JOIN MESSAGES                                  │
+# │  Special messages for players joining for the first time                  │
+# └───────────────────────────────────────────────────────────────────────────┘
+first-join:
+  # Enable special first-time join messages
+  enabled: true
+
+  # If true, standard welcome messages won't show on first join
+  # If false, both first-join and standard messages will show
+  override-standard: true
+
+  # Display settings (same as welcome section)
+  display:
+    chat: true
+    title: true
+    subtitle: true
+    actionbar: false
+
+  # Sound effect for first join
+  sound:
+    enabled: true
+    type: UI_TOAST_CHALLENGE_COMPLETE  # Achievement sound
+    volume: 1.0
+    pitch: 1.0
+
+  # Chat message for first-time joiners
+  chat-message:
+    - ""
+    - "<gradient:gold:yellow:gold>🎉 First Time Join! 🎉</gradient>"
+    - "<gradient:#FF1493:#FF69B4:#FFB6C1>Welcome %player% to our amazing server!</gradient>"
+    - "<gray>You are our </gray><gradient:#00FF00:#008000>#%join_count%</gradient><gray> player!</gray>"
+    - "<gradient:aqua:blue>We hope you enjoy your stay!</gradient>"
+    - ""
+
+  # Title for first-time joiners
+  title:
+    title: "<gradient:rainbow>Welcome!</gradient>"
+    subtitle: "<gradient:gold:yellow>%player%</gradient>"
+    fade-in: 10
+    stay: 100  # Longer display time for first join
+    fade-out: 20
+
+  # Broadcast to all online players when someone joins for the first time
+  broadcast:
+    enabled: true
+    message: "<gradient:#008000:#00FF00>%player%</gradient> <gray>has joined for the first time! Welcome them!"
+
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                   MOTD (MESSAGE OF THE DAY)                               │
+# │  Custom server list messages shown before players join                    │
+# └───────────────────────────────────────────────────────────────────────────┘
+motd:
+  # Enable custom MOTD in the server list
+  enabled: true
+
+  # How to rotate between multiple MOTDs
+  # RANDOM     - Show a random MOTD
+  # SEQUENTIAL - Cycle through MOTDs in order
+  rotation-mode: SEQUENTIAL
+
+  # MOTD messages (each has two lines)
+  # Note: Some special characters and complex gradients may not display
+  # correctly in the server list due to client limitations
+  messages:
+    - line1: "<gradient:gold:yellow:gold>⭐ Amazing Minecraft Server ⭐</gradient>"
+      line2: "<gradient:#FF69B4:#FFB6C1>Join now for an epic adventure!</gradient>"
+
+    - line1: "<gradient:rainbow>✨ The Best Server ✨</gradient>"
+      line2: "<gradient:aqua:blue>Online Players: %online%/%max%</gradient>"
+
+    - line1: "<gradient:#00ff87:#60efff>Welcome to Paradise!</gradient>"
+      line2: "<gradient:#00ff00:#008000>Running version 1.21</gradient>"
+
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                      PERMISSION-BASED GROUPS                              │
+# │  Custom welcome messages for players with specific permissions            │
+# └───────────────────────────────────────────────────────────────────────────┘
+permission-groups:
+  # Enable permission-based custom messages
+  # When enabled, players with specific permissions get special welcome messages
+  # Priority: Permission groups override first-join and standard messages
+  enabled: true
+
+  # Define custom groups
+  # Players need the specified permission to receive these messages
+  groups:
+    # VIP members example
+    vip:
+      permission: "kwelcome.group.vip"  # Permission required
+      chat-message:
+        - ""
+        - "<gradient:gold:yellow>⭐ VIP %player% has joined! ⭐</gradient>"
+        - "<gradient:#FFD700:#FFA500>Welcome back, VIP!</gradient>"
+        - ""
+      title:
+        title: "<gradient:gold:yellow>VIP Member</gradient>"
+        subtitle: "<gradient:#FFD700:#FFA500>%player%</gradient>"
+
+    # Staff members example
+    staff:
+      permission: "kwelcome.group.staff"
+      chat-message:
+        - ""
+        - "<gradient:red:dark_red>⚔ Staff %player% has joined! ⚔</gradient>"
+        - "<gradient:#FF0000:#8B0000>Ready to help!</gradient>"
+        - ""
+      title:
+        title: "<gradient:red:dark_red>Staff Member</gradient>"
+        subtitle: "<gradient:#FF0000:#8B0000>%player%</gradient>"
+
+    # Add more groups as needed:
+    # donor:
+    #   permission: "kwelcome.group.donor"
+    #   chat-message: [...]
+    #   title: {...}
+
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                      GRADIENT PRESETS LIBRARY                             │
+# │  Reusable gradient color schemes for easy customization                   │
+# └───────────────────────────────────────────────────────────────────────────┘
+gradient-presets:
+  # Usage: <gradient:preset_name>Your text here</gradient>
+  # Example: <gradient:rainbow>Welcome!</gradient>
+
+  # Pre-defined gradients:
+  rainbow: "#ff0000:#ff7f00:#ffff00:#00ff00:#0000ff:#4b0082:#9400d3"
+  fire: "#ff0000:#ff4500:#ff8c00:#ffd700"
+  ocean: "#00ced1:#1e90ff:#0000cd:#000080"
+  sunset: "#ff6b6b:#ffd93d:#6bcf7f:#4d96ff"
+  purple-pink: "#9d4edd:#c77dff:#e0aaff:#ffafcc:#ffc8dd"
+  forest: "#2d6a4f:#40916c:#52b788:#74c69d"
+  lava: "#9b0000:#d32f2f:#ff6f00:#ffa726"
+  ice: "#a5f3fc:#67e8f9:#22d3ee:#06b6d4"
+  cherry: "#ff006e:#fb5607:#ffbe0b:#8338ec"
+  emerald: "#10b981:#059669:#047857:#065f46"
+
+  # Add your own custom gradients:
+  # custom: "#START_COLOR:#END_COLOR"
+  # custom_multi: "#COLOR1:#COLOR2:#COLOR3:#COLOR4"
+
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │                          PLUGIN SETTINGS                                  │
+# └───────────────────────────────────────────────────────────────────────────┘
+settings:
+  # Check for plugin updates on server startup
+  check-updates: true
+
+  # Send anonymous usage statistics (helps development)
+  metrics: true
+
+  # Enable debug logging (useful for troubleshooting)
+  debug: false
+
+# ═══════════════════════════════════════════════════════════════════════════
+#                              TIPS & TRICKS
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# 1. Always close your MiniMessage tags properly:
+#    ✓ Correct: <gradient:red:blue>text</gradient>
+#    ✗ Wrong:   <gradient:red:blue>text
+#
+# 2. Test your messages with /kwelcome preview before saving
+#
+# 3. Use the in-game GUI (/kwelcome gui) for easier configuration
+#
+# 4. Hex colors (#RRGGBB) are more reliable than named colors
+#
+# 5. Keep MOTD messages simple - complex formatting may not work in server list
+#
+# 6. Use presets for consistent branding across all messages
+#
+# 7. Action bars are great for subtle notifications
+#
+# 8. Titles work best for important announcements
+#
+# 9. Remember to reload after making changes: /kwelcome reload
+#
+# 10. Permission groups are checked in order - put higher priority groups first
+#
+# ═══════════════════════════════════════════════════════════════════════════
+#                           COMMON USE CASES
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# Simple Server:
+#   - Enable welcome.enabled and motd.enabled
+#   - Disable first-join and permission-groups
+#   - Use one message each for simplicity
+#
+# Community Server:
+#   - Enable all features
+#   - Use first-join.broadcast to welcome new members
+#   - Create permission groups for VIPs and staff
+#
+# Network Server:
+#   - Use permission groups extensively
+#   - Disable standard welcome for cleaner join experience
+#   - Use action bars instead of chat for less spam
+#
+# ═══════════════════════════════════════════════════════════════════════════
+#                         NEED MORE HELP?
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# Commands:
+#   /kwelcome gui      - Open configuration GUI
+#   /kwelcome reload   - Reload configuration
+#   /kwelcome preview  - Preview your messages
+#   /kwelcome help     - Show all commands
+#
+# Permissions:
+#   kwelcome.admin     - Full plugin access
+#   kwelcome.gui       - Access to GUI
+#   kwelcome.gui.edit  - Edit settings via GUI
+#   kwelcome.reload    - Reload configuration
+#
+# Support:
+#   GitHub: https://github.com/yourusername/KaizenWelcome
+#   Discord: [Your Discord Server]
+#   Wiki: https://github.com/yourusername/KaizenWelcome/wiki
+#
+# ═══════════════════════════════════════════════════════════════════════════

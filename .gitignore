@@ -1,0 +1,157 @@
+# ===================================
+# KaizenWelcome .gitignore
+# ===================================
+
+# Gradle
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# Test Server Files
+run/
+server/
+test-server/
+*.jar.bak
+
+# Logs
+logs/
+*.log
+
+# Minecraft Server Files
+world/
+world_nether/
+world_the_end/
+usercache.json
+banned-ips.json
+banned-players.json
+ops.json
+whitelist.json
+server.properties
+eula.txt
+permissions.yml
+
+# Plugin Data (exclude from repo)
+plugins/
+!plugins/.gitkeep
+
+# Build Artifacts
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~.nib
+
+# Claude AI Related Files
+.claude/
+claude.json
+.claude.md
+**/CLAUDE.md
+.aider*
+.cursor/
+
+# Package Files
+*.tar.gz
+*.zip
+*.rar
+
+# Java
+*.class
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
+
+# Maven (if used)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Paper Server
+cache/
+.paper-remapped/
+paper-*.jar
+versions/
+
+# Backup Files
+backup/
+backups/
+*.old
+
+# Config Backups (keep clean)
+config.yml.bak
+*.yml.old
+
+# Node (if any web dashboard)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python (if any build scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Compiled Documentation
+docs/_build/
+docs/.doctrees/
+
+# Don't ignore these important files
+!README.md
+!DESCRIPTION.md
+!LICENSE
+!docs/**/*.md
