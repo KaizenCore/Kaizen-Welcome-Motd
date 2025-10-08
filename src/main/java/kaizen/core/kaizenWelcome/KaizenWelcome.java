@@ -55,13 +55,8 @@ public final class KaizenWelcome extends JavaPlugin {
         // Register commands
         registerCommands();
 
-        // Log startup message
-        Component startupMessage = Component.text()
-                .append(Component.text("[KaizenWelcome] ", NamedTextColor.GOLD))
-                .append(Component.text("Plugin enabled successfully!", NamedTextColor.GREEN))
-                .build();
-
-        Bukkit.getConsoleSender().sendMessage(startupMessage);
+        // Log startup message with ASCII art header
+        printStartupBanner();
 
         // Check for updates if enabled
         if (configManager.shouldCheckUpdates()) {
@@ -69,15 +64,48 @@ public final class KaizenWelcome extends JavaPlugin {
         }
     }
 
+    /**
+     * Prints the startup banner to console
+     */
+    private void printStartupBanner() {
+        String[] banner = {
+                "",
+                "§6╔═══════════════════════════════════════════════════════════════════╗",
+                "§6║  §e█  §6█ §e█████ §6█ §e█████ §6███ §e█  §6█     §b████ §3███  §b███  §3███ §6  ║",
+                "§6║  §e█ §6█  §e█   █ §6█    §e█   §6█   §e██ §6█     §b█    §3█ █  §b█ █  §3█   §6  ║",
+                "§6║  §e██   §e█████ §6█   §e█    §6███ §e█ ██     §b█    §3█ █  §b███  §3███ §6  ║",
+                "§6║  §e█ §6█  §e█   █ §6█  §e█     §6█   §e█  §6█     §b█    §3█ █  §b█ █  §3█   §6  ║",
+                "§6║  §e█  §6█ §e█   █ §6█ §e█████ §6███ §e█  §6█     §b████ §3███  §b█ █  §3███ §6  ║",
+                "§6╠═══════════════════════════════════════════════════════════════════╣",
+                "§6║                  §fWelcome & MOTD Customization                    §6║",
+                "§6╠═══════════════════════════════════════════════════════════════════╣",
+                "§6║  §fVersion:  §a1.0                                                   §6║",
+                "§6║  §fAuthor:   §bTimiliris_420                                        §6║",
+                "§6║  §fStatus:   §a✓ Enabled Successfully                               §6║",
+                "§6╚═══════════════════════════════════════════════════════════════════╝",
+                ""
+        };
+
+        for (String line : banner) {
+            Bukkit.getConsoleSender().sendMessage(line);
+        }
+    }
+
     @Override
     public void onDisable() {
-        // Log shutdown message
-        Component shutdownMessage = Component.text()
-                .append(Component.text("[KaizenWelcome] ", NamedTextColor.GOLD))
-                .append(Component.text("Plugin disabled.", NamedTextColor.YELLOW))
-                .build();
+        // Log shutdown message with banner
+        String[] shutdownBanner = {
+                "",
+                "§6╔═══════════════════════════════════════════════════════════════════╗",
+                "§6║                    §eKaizen Core §6- §bWelcome                        §6║",
+                "§6║                    §f✗ Plugin Disabled                            §6║",
+                "§6╚═══════════════════════════════════════════════════════════════════╝",
+                ""
+        };
 
-        Bukkit.getConsoleSender().sendMessage(shutdownMessage);
+        for (String line : shutdownBanner) {
+            Bukkit.getConsoleSender().sendMessage(line);
+        }
     }
 
     /**

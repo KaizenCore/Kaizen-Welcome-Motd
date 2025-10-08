@@ -38,7 +38,7 @@ public class FirstJoinGUI implements Listener {
         this.player = player;
 
         if (player != null) {
-            Component title = MessageFormatter.format("<gradient:#008000:#00FF00>First Join Settings</gradient>");
+            Component title = MessageFormatter.format("<gradient:#00FF00:#008000>🎉 First Join Messages</gradient>");
             this.inventory = Bukkit.createInventory(null, 54, title);
             setupItems();
         } else {
@@ -47,157 +47,202 @@ public class FirstJoinGUI implements Listener {
     }
 
     private void setupItems() {
-        // Toggle First Join Enabled
+        // ═══════════════ HEADER ═══════════════
+        ItemStack headerItem = new ItemStack(Material.TOTEM_OF_UNDYING);
+        ItemMeta headerMeta = headerItem.getItemMeta();
+        headerMeta.displayName(MessageFormatter.format("<gradient:#00FF00:#008000><bold>First Join Settings</bold></gradient>"));
+        List<Component> headerLore = new ArrayList<>();
+        headerLore.add(Component.empty());
+        headerLore.add(Component.text("Special messages for new players", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        headerMeta.lore(headerLore);
+        headerItem.setItemMeta(headerMeta);
+        inventory.setItem(4, headerItem);
+
+        // ═══════════════ MAIN TOGGLE ═══════════════
         ItemStack enabledItem = new ItemStack(config.isFirstJoinEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
         ItemMeta enabledMeta = enabledItem.getItemMeta();
-        enabledMeta.displayName(Component.text("First Join Messages", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
+        enabledMeta.displayName(Component.text("● First Join Messages",
+                config.isFirstJoinEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> enabledLore = new ArrayList<>();
-        enabledLore.add(Component.text("Enable/disable first join messages", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
         enabledLore.add(Component.empty());
-        enabledLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(config.isFirstJoinEnabled() ? "Enabled" : "Disabled",
-                        config.isFirstJoinEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
+        enabledLore.add(Component.text("Status: ", NamedTextColor.GRAY)
+                .append(Component.text(config.isFirstJoinEnabled() ? "ENABLED ✓" : "DISABLED ✗",
+                        config.isFirstJoinEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
         enabledLore.add(Component.empty());
-        enabledLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        enabledLore.add(Component.text("Click to " + (config.isFirstJoinEnabled() ? "disable" : "enable"),
+                NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         enabledMeta.lore(enabledLore);
         enabledItem.setItemMeta(enabledMeta);
-
         inventory.setItem(10, enabledItem);
 
-        // Toggle Override Standard
+        // Override Standard
         boolean override = config.getConfig().getBoolean("first-join.override-standard", true);
         ItemStack overrideItem = new ItemStack(override ? Material.LIME_DYE : Material.GRAY_DYE);
         ItemMeta overrideMeta = overrideItem.getItemMeta();
-        overrideMeta.displayName(Component.text("Override Standard", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        overrideMeta.displayName(Component.text("⚡ Override Standard",
+                override ? NamedTextColor.GOLD : NamedTextColor.GRAY)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> overrideLore = new ArrayList<>();
-        overrideLore.add(Component.text("Override standard welcome message", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
         overrideLore.add(Component.empty());
-        overrideLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(override ? "Enabled" : "Disabled",
-                        override ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
+        overrideLore.add(Component.text("Replace regular welcome", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        overrideLore.add(Component.text("for first-time players", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        overrideLore.add(Component.empty());
+        overrideLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY)
+                .append(Component.text(override ? "ON ✓" : "OFF ✗",
+                        override ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
         overrideLore.add(Component.empty());
         overrideLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         overrideMeta.lore(overrideLore);
         overrideItem.setItemMeta(overrideMeta);
+        inventory.setItem(16, overrideItem);
 
-        inventory.setItem(12, overrideItem);
-
-        // Display Settings
+        // ═══════════════ DISPLAY OPTIONS ═══════════════
+        // Chat Display
         boolean chatEnabled = config.getConfig().getBoolean("first-join.display.chat", true);
-        ItemStack chatItem = new ItemStack(chatEnabled ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta chatMeta = chatItem.getItemMeta();
-        chatMeta.displayName(Component.text("Chat Display", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
-
-        List<Component> chatLore = new ArrayList<>();
-        chatLore.add(Component.text("Show in chat", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        chatLore.add(Component.empty());
-        chatLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(chatEnabled ? "Enabled" : "Disabled",
-                        chatEnabled ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
-        chatLore.add(Component.empty());
-        chatLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        chatMeta.lore(chatLore);
-        chatItem.setItemMeta(chatMeta);
-
+        ItemStack chatItem = createToggleItem(
+                chatEnabled,
+                "💬 Chat Display",
+                "Show messages in chat"
+        );
         inventory.setItem(20, chatItem);
 
         // Title Display
         boolean titleEnabled = config.getConfig().getBoolean("first-join.display.title", true);
-        ItemStack titleItem = new ItemStack(titleEnabled ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta titleMeta = titleItem.getItemMeta();
-        titleMeta.displayName(Component.text("Title Display", NamedTextColor.LIGHT_PURPLE).decoration(TextDecoration.ITALIC, false));
-
-        List<Component> titleLore = new ArrayList<>();
-        titleLore.add(Component.text("Show as title/subtitle", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        titleLore.add(Component.empty());
-        titleLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(titleEnabled ? "Enabled" : "Disabled",
-                        titleEnabled ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
-        titleLore.add(Component.empty());
-        titleLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        titleMeta.lore(titleLore);
-        titleItem.setItemMeta(titleMeta);
-
-        inventory.setItem(22, titleItem);
+        ItemStack titleItem = createToggleItem(
+                titleEnabled,
+                "📺 Title Display",
+                "Show title overlay"
+        );
+        inventory.setItem(21, titleItem);
 
         // Action Bar Display
         boolean actionbarEnabled = config.getConfig().getBoolean("first-join.display.actionbar", false);
-        ItemStack actionbarItem = new ItemStack(actionbarEnabled ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta actionbarMeta = actionbarItem.getItemMeta();
-        actionbarMeta.displayName(Component.text("Action Bar Display", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-
-        List<Component> actionbarLore = new ArrayList<>();
-        actionbarLore.add(Component.text("Show as action bar", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        actionbarLore.add(Component.empty());
-        actionbarLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(actionbarEnabled ? "Enabled" : "Disabled",
-                        actionbarEnabled ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
-        actionbarLore.add(Component.empty());
-        actionbarLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        actionbarMeta.lore(actionbarLore);
-        actionbarItem.setItemMeta(actionbarMeta);
-
-        inventory.setItem(24, actionbarItem);
+        ItemStack actionbarItem = createToggleItem(
+                actionbarEnabled,
+                "📊 Action Bar",
+                "Show above hotbar"
+        );
+        inventory.setItem(22, actionbarItem);
 
         // Sound Toggle
         boolean soundEnabled = config.getConfig().getBoolean("first-join.sound.enabled", true);
-        ItemStack soundItem = new ItemStack(soundEnabled ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta soundMeta = soundItem.getItemMeta();
-        soundMeta.displayName(Component.text("Sound Effects", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
-
-        List<Component> soundLore = new ArrayList<>();
-        soundLore.add(Component.text("Play sound on first join", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        soundLore.add(Component.empty());
-        soundLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(soundEnabled ? "Enabled" : "Disabled",
-                        soundEnabled ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
-        soundLore.add(Component.empty());
-        soundLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        soundMeta.lore(soundLore);
-        soundItem.setItemMeta(soundMeta);
-
-        inventory.setItem(14, soundItem);
+        ItemStack soundItem = createToggleItem(
+                soundEnabled,
+                "🔊 Sound Effects",
+                "Play achievement sound"
+        );
+        inventory.setItem(23, soundItem);
 
         // Broadcast Toggle
         boolean broadcastEnabled = config.isFirstJoinBroadcastEnabled();
-        ItemStack broadcastItem = new ItemStack(broadcastEnabled ? Material.LIME_DYE : Material.GRAY_DYE);
+        ItemStack broadcastItem = new ItemStack(broadcastEnabled ? Material.BELL : Material.GRAY_DYE);
         ItemMeta broadcastMeta = broadcastItem.getItemMeta();
-        broadcastMeta.displayName(Component.text("Broadcast First Join", NamedTextColor.RED).decoration(TextDecoration.ITALIC, false));
+        broadcastMeta.displayName(Component.text("📢 Broadcast",
+                broadcastEnabled ? NamedTextColor.RED : NamedTextColor.GRAY)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> broadcastLore = new ArrayList<>();
-        broadcastLore.add(Component.text("Announce to all players", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
         broadcastLore.add(Component.empty());
-        broadcastLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(broadcastEnabled ? "Enabled" : "Disabled",
-                        broadcastEnabled ? NamedTextColor.GREEN : NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)));
+        broadcastLore.add(Component.text("Announce new players", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        broadcastLore.add(Component.text("to everyone online", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        broadcastLore.add(Component.empty());
+        broadcastLore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY)
+                .append(Component.text(broadcastEnabled ? "ON ✓" : "OFF ✗",
+                        broadcastEnabled ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
         broadcastLore.add(Component.empty());
         broadcastLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         broadcastMeta.lore(broadcastLore);
         broadcastItem.setItemMeta(broadcastMeta);
+        inventory.setItem(24, broadcastItem);
 
-        inventory.setItem(16, broadcastItem);
+        // ═══════════════ ACTION BUTTONS ═══════════════
+        // Edit Messages
+        ItemStack editItem = new ItemStack(Material.WRITABLE_BOOK);
+        ItemMeta editMeta = editItem.getItemMeta();
+        editMeta.displayName(Component.text("✎ Edit Messages", NamedTextColor.GREEN)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+        List<Component> editLore = new ArrayList<>();
+        editLore.add(Component.empty());
+        editLore.add(Component.text("Edit first join message text:", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.text("• Chat messages", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.text("• Title & subtitle", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.text("• Broadcast message", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.empty());
+        editLore.add(Component.text("▶ Click to open editor", NamedTextColor.YELLOW)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+        editMeta.lore(editLore);
+        editItem.setItemMeta(editMeta);
+        inventory.setItem(40, editItem);
+
+        // Info
+        ItemStack infoItem = new ItemStack(Material.BOOK);
+        ItemMeta infoMeta = infoItem.getItemMeta();
+        infoMeta.displayName(Component.text("ⓘ Formatting Help", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+        List<Component> infoLore = new ArrayList<>();
+        infoLore.add(Component.empty());
+        infoLore.add(Component.text("MiniMessage Format:", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("<gradient:red:blue>text</gradient>", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("<rainbow>text</rainbow>", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.empty());
+        infoLore.add(Component.text("Placeholders:", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("%player%, %online%, etc.", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoMeta.lore(infoLore);
+        infoItem.setItemMeta(infoMeta);
+        inventory.setItem(42, infoItem);
 
         // Back button
         ItemStack backItem = new ItemStack(Material.ARROW);
         ItemMeta backMeta = backItem.getItemMeta();
-        backMeta.displayName(Component.text("« Back", NamedTextColor.RED).decoration(TextDecoration.ITALIC, false));
+        backMeta.displayName(Component.text("« Back to Main Menu", NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
         backItem.setItemMeta(backMeta);
-
         inventory.setItem(49, backItem);
 
-        // Fill empty slots with glass panes
-        ItemStack filler = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
-        ItemMeta fillerMeta = filler.getItemMeta();
-        fillerMeta.displayName(Component.empty());
-        filler.setItemMeta(fillerMeta);
+        // Fill empty slots with decorative borders
+        ItemStack borderItem = new ItemStack(Material.LIME_STAINED_GLASS_PANE);
+        ItemMeta borderMeta = borderItem.getItemMeta();
+        borderMeta.displayName(Component.empty());
+        borderItem.setItemMeta(borderMeta);
 
-        for (int i = 45; i < 54; i++) {
-            if (inventory.getItem(i) == null) {
-                inventory.setItem(i, filler);
-            }
+        // Top and bottom borders
+        for (int i = 0; i < 9; i++) {
+            if (inventory.getItem(i) == null) inventory.setItem(i, borderItem);
+            if (i >= 45 && inventory.getItem(i) == null) inventory.setItem(i, borderItem);
         }
+
+        // Side borders and middle separators
+        int[] borderSlots = {9, 17, 18, 26, 27, 35, 36, 44, 28, 29, 30, 32, 33, 34};
+        for (int slot : borderSlots) {
+            if (inventory.getItem(slot) == null) inventory.setItem(slot, borderItem);
+        }
+    }
+
+    private ItemStack createToggleItem(boolean enabled, String name, String description) {
+        ItemStack item = new ItemStack(enabled ? Material.LIME_DYE : Material.GRAY_DYE);
+        ItemMeta meta = item.getItemMeta();
+        meta.displayName(Component.text(name, enabled ? NamedTextColor.GREEN : NamedTextColor.GRAY)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+
+        List<Component> lore = new ArrayList<>();
+        lore.add(Component.empty());
+        lore.add(Component.text(description, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.empty());
+        lore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY)
+                .append(Component.text(enabled ? "ON ✓" : "OFF ✗",
+                        enabled ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.empty());
+        lore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        meta.lore(lore);
+        item.setItemMeta(meta);
+        return item;
     }
 
     public void open() {
@@ -238,18 +283,8 @@ public class FirstJoinGUI implements Listener {
                 gui.refreshGUI();
                 break;
 
-            case 12: // Toggle Override Standard
+            case 16: // Toggle Override Standard
                 gui.toggleConfigValue("first-join.override-standard");
-                gui.refreshGUI();
-                break;
-
-            case 14: // Toggle Sound
-                gui.toggleConfigValue("first-join.sound.enabled");
-                gui.refreshGUI();
-                break;
-
-            case 16: // Toggle Broadcast
-                gui.toggleConfigValue("first-join.broadcast.enabled");
                 gui.refreshGUI();
                 break;
 
@@ -258,14 +293,29 @@ public class FirstJoinGUI implements Listener {
                 gui.refreshGUI();
                 break;
 
-            case 22: // Toggle Title
+            case 21: // Toggle Title
                 gui.toggleConfigValue("first-join.display.title");
                 gui.refreshGUI();
                 break;
 
-            case 24: // Toggle Action Bar
+            case 22: // Toggle Action Bar
                 gui.toggleConfigValue("first-join.display.actionbar");
                 gui.refreshGUI();
+                break;
+
+            case 23: // Toggle Sound
+                gui.toggleConfigValue("first-join.sound.enabled");
+                gui.refreshGUI();
+                break;
+
+            case 24: // Toggle Broadcast
+                gui.toggleConfigValue("first-join.broadcast.enabled");
+                gui.refreshGUI();
+                break;
+
+            case 40: // Edit Messages
+                MessageEditGUI messageEditGUI = new MessageEditGUI(gui.plugin, gui.config, clicker, "firstjoin");
+                messageEditGUI.open();
                 break;
 
             case 49: // Back

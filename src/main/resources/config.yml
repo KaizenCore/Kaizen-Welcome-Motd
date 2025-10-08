@@ -108,36 +108,35 @@ welcome:
     - type: CHAT
       content:
         - ""
-        - "<gradient:gold:yellow:gold>⭐ Welcome to the Server! ⭐</gradient>"
-        - "<gradient:#FF69B4:#FFB6C1>Hello, %player%!</gradient>"
-        - "<gray>You are player <gradient:aqua:blue>#%join_count%</gradient> to join!"
+        - "<gradient:#3b82f6:#8b5cf6>Welcome back, %player%</gradient>"
+        - "<dark_gray>Players online: <gradient:#10b981:#14b8a6>%online%</gradient>/<gradient:#ef4444:#f97316>%max%</gradient></dark_gray>"
         - ""
 
     - type: CHAT
       content:
         - ""
-        - "<gradient:rainbow>✨ Welcome Back %player%! ✨</gradient>"
-        - "<gradient:#00ff87:#60efff>Enjoy your stay on our server!</gradient>"
+        - "<gradient:#06b6d4:#3b82f6>Hello, %player%</gradient>"
+        - "<gray>Enjoy your time on the server</gray>"
         - ""
 
   # Title messages (shown as large text overlay)
   title-messages:
-    - title: "<gradient:gold:yellow>Welcome!</gradient>"
-      subtitle: "<gradient:#FF69B4:#FFB6C1>%player%</gradient>"
+    - title: "<gradient:#3b82f6:#8b5cf6>Welcome</gradient>"
+      subtitle: "<gray>%player%</gray>"
       fade-in: 10   # Ticks to fade in (10 = 0.5 seconds)
       stay: 70      # Ticks to stay on screen (70 = 3.5 seconds)
       fade-out: 20  # Ticks to fade out (20 = 1 second)
 
-    - title: "<gradient:rainbow>Hello There!</gradient>"
-      subtitle: "<gray>Good to see you </gray><gradient:aqua:blue>%player%</gradient>"
+    - title: "<gradient:#06b6d4:#3b82f6>Hello</gradient>"
+      subtitle: "<gradient:#10b981:#14b8a6>%player%</gradient>"
       fade-in: 10
       stay: 70
       fade-out: 20
 
   # Action bar messages (shown above hotbar)
   actionbar-messages:
-    - "<gradient:#008000:#00FF00>Welcome to the server, %player%!</gradient>"
-    - "<gradient:gold:yellow>Glad to have you here!</gradient>"
+    - "<gradient:#3b82f6:#8b5cf6>Welcome, %player%</gradient>"
+    - "<gradient:#10b981:#14b8a6>Good to see you here</gradient>"
 
 # ┌───────────────────────────────────────────────────────────────────────────┐
 # │                      FIRST JOIN MESSAGES                                  │
@@ -168,16 +167,15 @@ first-join:
   # Chat message for first-time joiners
   chat-message:
     - ""
-    - "<gradient:gold:yellow:gold>🎉 First Time Join! 🎉</gradient>"
-    - "<gradient:#FF1493:#FF69B4:#FFB6C1>Welcome %player% to our amazing server!</gradient>"
-    - "<gray>You are our </gray><gradient:#00FF00:#008000>#%join_count%</gradient><gray> player!</gray>"
-    - "<gradient:aqua:blue>We hope you enjoy your stay!</gradient>"
+    - "<gradient:#8b5cf6:#ec4899>Welcome to the server, %player%</gradient>"
+    - "<gray>You are player <gradient:#10b981:#14b8a6>#%join_count%</gradient></gray>"
+    - "<dark_gray>Enjoy your stay!</dark_gray>"
     - ""
 
   # Title for first-time joiners
   title:
-    title: "<gradient:rainbow>Welcome!</gradient>"
-    subtitle: "<gradient:gold:yellow>%player%</gradient>"
+    title: "<gradient:#8b5cf6:#ec4899>Welcome</gradient>"
+    subtitle: "<gray>%player%</gray>"
     fade-in: 10
     stay: 100  # Longer display time for first join
     fade-out: 20
@@ -185,7 +183,7 @@ first-join:
   # Broadcast to all online players when someone joins for the first time
   broadcast:
     enabled: true
-    message: "<gradient:#008000:#00FF00>%player%</gradient> <gray>has joined for the first time! Welcome them!"
+    message: "<gradient:#10b981:#14b8a6>%player%</gradient> <dark_gray>joined for the first time</dark_gray>"
 
 # ┌───────────────────────────────────────────────────────────────────────────┐
 # │                   MOTD (MESSAGE OF THE DAY)                               │
@@ -204,14 +202,14 @@ motd:
   # Note: Some special characters and complex gradients may not display
   # correctly in the server list due to client limitations
   messages:
-    - line1: "<gradient:gold:yellow:gold>⭐ Amazing Minecraft Server ⭐</gradient>"
-      line2: "<gradient:#FF69B4:#FFB6C1>Join now for an epic adventure!</gradient>"
+    - line1: "<gradient:#3b82f6:#8b5cf6>Minecraft Server</gradient>"
+      line2: "<gray>Players: <gradient:#10b981:#14b8a6>%online%</gradient>/<gradient:#ef4444:#f97316>%max%</gradient></gray>"
 
-    - line1: "<gradient:rainbow>✨ The Best Server ✨</gradient>"
-      line2: "<gradient:aqua:blue>Online Players: %online%/%max%</gradient>"
+    - line1: "<gradient:#06b6d4:#3b82f6>Welcome to the Server</gradient>"
+      line2: "<dark_gray>Join us for a great experience</dark_gray>"
 
-    - line1: "<gradient:#00ff87:#60efff>Welcome to Paradise!</gradient>"
-      line2: "<gradient:#00ff00:#008000>Running version 1.21</gradient>"
+    - line1: "<gradient:#10b981:#14b8a6>Survival & Community</gradient>"
+      line2: "<gray>Version 1.21 | Online: %online%</gray>"
 
 # ┌───────────────────────────────────────────────────────────────────────────┐
 # │                      PERMISSION-BASED GROUPS                              │
@@ -231,24 +229,24 @@ permission-groups:
       permission: "kwelcome.group.vip"  # Permission required
       chat-message:
         - ""
-        - "<gradient:gold:yellow>⭐ VIP %player% has joined! ⭐</gradient>"
-        - "<gradient:#FFD700:#FFA500>Welcome back, VIP!</gradient>"
+        - "<gradient:#fbbf24:#f59e0b>VIP %player% joined</gradient>"
+        - "<gray>Welcome back</gray>"
         - ""
       title:
-        title: "<gradient:gold:yellow>VIP Member</gradient>"
-        subtitle: "<gradient:#FFD700:#FFA500>%player%</gradient>"
+        title: "<gradient:#fbbf24:#f59e0b>VIP</gradient>"
+        subtitle: "<gray>%player%</gray>"
 
     # Staff members example
     staff:
       permission: "kwelcome.group.staff"
       chat-message:
         - ""
-        - "<gradient:red:dark_red>⚔ Staff %player% has joined! ⚔</gradient>"
-        - "<gradient:#FF0000:#8B0000>Ready to help!</gradient>"
+        - "<gradient:#ef4444:#dc2626>Staff %player% joined</gradient>"
+        - "<dark_gray>Ready to assist</dark_gray>"
         - ""
       title:
-        title: "<gradient:red:dark_red>Staff Member</gradient>"
-        subtitle: "<gradient:#FF0000:#8B0000>%player%</gradient>"
+        title: "<gradient:#ef4444:#dc2626>Staff</gradient>"
+        subtitle: "<gray>%player%</gray>"
 
     # Add more groups as needed:
     # donor:
@@ -266,10 +264,20 @@ gradient-presets:
 
   # Pre-defined gradients:
   rainbow: "#ff0000:#ff7f00:#ffff00:#00ff00:#0000ff:#4b0082:#9400d3"
+
+  # Clean modern gradients (matching default messages):
+  blue-purple: "#3b82f6:#8b5cf6"        # Primary welcome gradient
+  cyan-blue: "#06b6d4:#3b82f6"          # Alternative welcome
+  purple-pink: "#8b5cf6:#ec4899"        # First join gradient
+  green-teal: "#10b981:#14b8a6"         # Success/positive
+  red-orange: "#ef4444:#f97316"         # Warning/limit
+  gold-amber: "#fbbf24:#f59e0b"         # VIP/premium
+  red-crimson: "#ef4444:#dc2626"        # Staff/important
+
+  # Legacy gradients (kept for compatibility):
   fire: "#ff0000:#ff4500:#ff8c00:#ffd700"
   ocean: "#00ced1:#1e90ff:#0000cd:#000080"
   sunset: "#ff6b6b:#ffd93d:#6bcf7f:#4d96ff"
-  purple-pink: "#9d4edd:#c77dff:#e0aaff:#ffafcc:#ffc8dd"
   forest: "#2d6a4f:#40916c:#52b788:#74c69d"
   lava: "#9b0000:#d32f2f:#ff6f00:#ffa726"
   ice: "#a5f3fc:#67e8f9:#22d3ee:#06b6d4"

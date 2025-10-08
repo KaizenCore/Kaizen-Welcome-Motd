@@ -18,17 +18,23 @@ public class ChatInputManager {
 
     public static class InputSession {
         private final Consumer<String> callback;
+        private final Runnable cancelCallback;
         private final String prompt;
         private final boolean allowCancel;
 
-        public InputSession(String prompt, Consumer<String> callback, boolean allowCancel) {
+        public InputSession(String prompt, Consumer<String> callback, boolean allowCancel, Runnable cancelCallback) {
             this.prompt = prompt;
             this.callback = callback;
             this.allowCancel = allowCancel;
+            this.cancelCallback = cancelCallback;
         }
 
         public Consumer<String> getCallback() {
             return callback;
+        }
+
+        public Runnable getCancelCallback() {
+            return cancelCallback;
         }
 
         public String getPrompt() {
@@ -44,14 +50,28 @@ public class ChatInputManager {
      * Starts a chat input session for a player
      */
     public static void startInput(Player player, String prompt, Consumer<String> callback) {
-        startInput(player, prompt, callback, true);
+        startInput(player, prompt, callback, null);
+    }
+
+    /**
+     * Starts a chat input session for a player with cancel callback
+     */
+    public static void startInput(Player player, String prompt, Consumer<String> callback, Runnable cancelCallback) {
+        startInput(player, prompt, callback, true, cancelCallback);
     }
 
     /**
      * Starts a chat input session for a player
      */
     public static void startInput(Player player, String prompt, Consumer<String> callback, boolean allowCancel) {
-        InputSession session = new InputSession(prompt, callback, allowCancel);
+        startInput(player, prompt, callback, allowCancel, null);
+    }
+
+    /**
+     * Starts a chat input session for a player with full options
+     */
+    public static void startInput(Player player, String prompt, Consumer<String> callback, boolean allowCancel, Runnable cancelCallback) {
+        InputSession session = new InputSession(prompt, callback, allowCancel, cancelCallback);
         sessions.put(player.getUniqueId(), session);
 
         player.sendMessage(Component.text("═══════════════════════════", NamedTextColor.DARK_GRAY));
@@ -76,7 +96,12 @@ public class ChatInputManager {
         // Check for cancel
         if (session.isAllowCancel() && input.equalsIgnoreCase("cancel")) {
             sessions.remove(player.getUniqueId());
-            player.sendMessage(Component.text("Input cancelled.", NamedTextColor.YELLOW));
+            player.sendMessage(Component.text("✗ Input cancelled", NamedTextColor.YELLOW));
+
+            // Call cancel callback if provided
+            if (session.getCancelCallback() != null) {
+                session.getCancelCallback().run();
+            }
             return true;
         }
 

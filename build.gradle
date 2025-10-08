@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'kaizen.core'
-version = '1.0'
+version = 'beta-1.0'
 
 repositories {
     mavenCentral()

@@ -2,21 +2,30 @@ name: KaizenWelcome
 version: '1.0'
 main: kaizen.core.kaizenWelcome.KaizenWelcome
 api-version: '1.21'
-prefix: Kwelcome
+prefix: KaizenWelcome
 load: STARTUP
 authors: [ Timiliris_420 ]
-description: let's customize and improve the welcome message mechanic
+description: Advanced welcome messages & MOTD customization with MiniMessage support, in-game GUI editor, permission groups, and first-join handling
+website: https://github.com/kaizen-core/KaizenWelcome
 
 commands:
   kwelcome:
-    description: Main KaizenWelcome command
-    usage: /<command> [reload|gui|set|preview]
+    description: Main KaizenWelcome command for managing welcome messages and MOTD
+    usage: |
+      /<command> - Show help menu
+      /<command> gui - Open configuration GUI
+      /<command> reload - Reload configuration from file
+      /<command> preview - Preview your welcome messages
+      /<command> set <path> <value> - Set a configuration value
     aliases: [kw, welcome]
     permission: kwelcome.command
 
 permissions:
+  # ═══════════════════════════════════════════════════════════════════════
+  # ADMIN PERMISSION - Grants full access to all plugin features
+  # ═══════════════════════════════════════════════════════════════════════
   kwelcome.admin:
-    description: Grants all KaizenWelcome permissions
+    description: Grants all KaizenWelcome permissions (full access)
     default: op
     children:
       kwelcome.view: true
@@ -25,45 +34,71 @@ permissions:
       kwelcome.gui.edit: true
       kwelcome.reload: true
       kwelcome.command: true
+      kwelcome.command.gui: true
+      kwelcome.command.reload: true
       kwelcome.command.set: true
       kwelcome.command.preview: true
 
+  # ═══════════════════════════════════════════════════════════════════════
+  # BASIC PERMISSIONS
+  # ═══════════════════════════════════════════════════════════════════════
   kwelcome.view:
-    description: Allows viewing welcome messages
+    description: Allows viewing welcome messages (all players by default)
     default: true
 
   kwelcome.edit:
-    description: Allows editing configuration
-    default: op
-
-  kwelcome.gui:
-    description: Allows opening the configuration GUI
-    default: op
-
-  kwelcome.gui.edit:
-    description: Allows editing through the GUI
+    description: Allows editing configuration values
     default: op
 
   kwelcome.reload:
     description: Allows reloading the plugin configuration
     default: op
 
+  # ═══════════════════════════════════════════════════════════════════════
+  # COMMAND PERMISSIONS
+  # ═══════════════════════════════════════════════════════════════════════
   kwelcome.command:
-    description: Allows using the main command
+    description: Allows using the /kwelcome base command
     default: true
 
+  kwelcome.command.gui:
+    description: Allows using /kwelcome gui to open the configuration GUI
+    default: op
+
+  kwelcome.command.reload:
+    description: Allows using /kwelcome reload to reload configuration
+    default: op
+
   kwelcome.command.set:
-    description: Allows setting configuration values
+    description: Allows using /kwelcome set to modify config values
     default: op
 
   kwelcome.command.preview:
-    description: Allows previewing messages
+    description: Allows using /kwelcome preview to test messages
     default: true
 
+  # ═══════════════════════════════════════════════════════════════════════
+  # GUI PERMISSIONS
+  # ═══════════════════════════════════════════════════════════════════════
+  kwelcome.gui:
+    description: Allows opening the in-game configuration GUI
+    default: op
+
+  kwelcome.gui.edit:
+    description: Allows editing settings through the GUI (toggles, text editing)
+    default: op
+
+  # ═══════════════════════════════════════════════════════════════════════
+  # PERMISSION GROUPS - Custom welcome messages for specific player groups
+  # ═══════════════════════════════════════════════════════════════════════
   kwelcome.group.vip:
-    description: VIP welcome message group
+    description: Receive VIP welcome messages (configure in config.yml)
     default: false
 
   kwelcome.group.staff:
-    description: Staff welcome message group
+    description: Receive staff welcome messages (configure in config.yml)
+    default: false
+
+  kwelcome.group.donor:
+    description: Receive donor welcome messages (configure in config.yml)
     default: false

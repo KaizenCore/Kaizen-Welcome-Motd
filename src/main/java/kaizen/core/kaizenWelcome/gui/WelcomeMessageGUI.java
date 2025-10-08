@@ -37,7 +37,7 @@ public class WelcomeMessageGUI implements Listener {
         this.player = player;
 
         if (player != null) {
-            Component title = MessageFormatter.format("<gradient:gold:yellow>Welcome Messages</gradient>");
+            Component title = MessageFormatter.format("<gradient:gold:yellow>⭐ Welcome Messages</gradient>");
             this.inventory = Bukkit.createInventory(null, 54, title);
             setupItems();
         } else {
@@ -46,17 +46,33 @@ public class WelcomeMessageGUI implements Listener {
     }
 
     private void setupItems() {
-        // Enable/Disable Welcome Messages
+        // ═══════════════ HEADER ═══════════════
+        ItemStack headerItem = new ItemStack(Material.ENCHANTED_BOOK);
+        ItemMeta headerMeta = headerItem.getItemMeta();
+        headerMeta.displayName(MessageFormatter.format("<gradient:gold:yellow><bold>Welcome Messages Settings</bold></gradient>"));
+        List<Component> headerLore = new ArrayList<>();
+        headerLore.add(Component.empty());
+        headerLore.add(Component.text("Configure messages shown when players join", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        headerMeta.lore(headerLore);
+        headerItem.setItemMeta(headerMeta);
+        inventory.setItem(4, headerItem);
+
+        // ═══════════════ MAIN TOGGLE ═══════════════
         ItemStack toggleItem = new ItemStack(config.isWelcomeEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
         ItemMeta toggleMeta = toggleItem.getItemMeta();
-        toggleMeta.displayName(Component.text("Welcome Messages: ", NamedTextColor.GOLD)
-                .append(Component.text(config.isWelcomeEnabled() ? "ENABLED" : "DISABLED",
-                        config.isWelcomeEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
-                .decoration(TextDecoration.ITALIC, false));
+        toggleMeta.displayName(Component.text("● Welcome Messages",
+                config.isWelcomeEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> toggleLore = new ArrayList<>();
         toggleLore.add(Component.empty());
-        toggleLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        toggleLore.add(Component.text("Status: ", NamedTextColor.GRAY)
+                .append(Component.text(config.isWelcomeEnabled() ? "ENABLED ✓" : "DISABLED ✗",
+                        config.isWelcomeEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
+        toggleLore.add(Component.empty());
+        toggleLore.add(Component.text("Click to " + (config.isWelcomeEnabled() ? "disable" : "enable"),
+                NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         toggleMeta.lore(toggleLore);
         toggleItem.setItemMeta(toggleMeta);
         inventory.setItem(10, toggleItem);
@@ -65,127 +81,162 @@ public class WelcomeMessageGUI implements Listener {
         String mode = config.getSelectionMode();
         ItemStack modeItem = new ItemStack(Material.REPEATER);
         ItemMeta modeMeta = modeItem.getItemMeta();
-        modeMeta.displayName(Component.text("Selection Mode", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
+        modeMeta.displayName(Component.text("🔄 Selection Mode", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> modeLore = new ArrayList<>();
         modeLore.add(Component.empty());
-        modeLore.add(Component.text("Current: " + mode, NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("Current: ", NamedTextColor.GRAY)
+                .append(Component.text(mode, NamedTextColor.GOLD))
+                .decoration(TextDecoration.ITALIC, false));
         modeLore.add(Component.empty());
-        modeLore.add(Component.text("RANDOM - Random message", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        modeLore.add(Component.text("SEQUENTIAL - In order", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        modeLore.add(Component.text("FIRST_ONLY - Only first", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("▪ RANDOM", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("  Pick random message", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("▪ SEQUENTIAL", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("  Cycle through in order", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("▪ FIRST_ONLY", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("  Always use first message", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
         modeLore.add(Component.empty());
         modeLore.add(Component.text("Click to cycle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         modeMeta.lore(modeLore);
         modeItem.setItemMeta(modeMeta);
-        inventory.setItem(12, modeItem);
+        inventory.setItem(16, modeItem);
 
-        // Display Modes
-        ItemStack chatItem = new ItemStack(config.isChatEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta chatMeta = chatItem.getItemMeta();
-        chatMeta.displayName(Component.text("Chat Display: ", NamedTextColor.GOLD)
-                .append(Component.text(config.isChatEnabled() ? "ON" : "OFF",
-                        config.isChatEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
-                .decoration(TextDecoration.ITALIC, false));
-        List<Component> chatLore = new ArrayList<>();
-        chatLore.add(Component.text("Send messages to chat", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        chatLore.add(Component.empty());
-        chatLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        chatMeta.lore(chatLore);
-        chatItem.setItemMeta(chatMeta);
+        // ═══════════════ DISPLAY OPTIONS ═══════════════
+        // Chat Display
+        ItemStack chatItem = createToggleItem(
+                config.isChatEnabled(),
+                "💬 Chat Display",
+                "Show messages in chat window"
+        );
         inventory.setItem(20, chatItem);
 
-        ItemStack titleItem = new ItemStack(config.isTitleEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta titleMeta = titleItem.getItemMeta();
-        titleMeta.displayName(Component.text("Title Display: ", NamedTextColor.GOLD)
-                .append(Component.text(config.isTitleEnabled() ? "ON" : "OFF",
-                        config.isTitleEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
-                .decoration(TextDecoration.ITALIC, false));
-        List<Component> titleLore = new ArrayList<>();
-        titleLore.add(Component.text("Show title/subtitle", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        titleLore.add(Component.empty());
-        titleLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        titleMeta.lore(titleLore);
-        titleItem.setItemMeta(titleMeta);
-        inventory.setItem(22, titleItem);
+        // Title Display
+        ItemStack titleItem = createToggleItem(
+                config.isTitleEnabled(),
+                "📺 Title Display",
+                "Show large title overlay"
+        );
+        inventory.setItem(21, titleItem);
 
-        ItemStack actionBarItem = new ItemStack(config.isActionBarEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta actionBarMeta = actionBarItem.getItemMeta();
-        actionBarMeta.displayName(Component.text("Action Bar Display: ", NamedTextColor.GOLD)
-                .append(Component.text(config.isActionBarEnabled() ? "ON" : "OFF",
-                        config.isActionBarEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
-                .decoration(TextDecoration.ITALIC, false));
-        List<Component> actionBarLore = new ArrayList<>();
-        actionBarLore.add(Component.text("Show action bar message", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        actionBarLore.add(Component.empty());
-        actionBarLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        actionBarMeta.lore(actionBarLore);
-        actionBarItem.setItemMeta(actionBarMeta);
-        inventory.setItem(24, actionBarItem);
+        // Action Bar Display
+        ItemStack actionBarItem = createToggleItem(
+                config.isActionBarEnabled(),
+                "📊 Action Bar",
+                "Show message above hotbar"
+        );
+        inventory.setItem(22, actionBarItem);
 
-        // Sound Settings
-        ItemStack soundItem = new ItemStack(config.isSoundEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
-        ItemMeta soundMeta = soundItem.getItemMeta();
-        soundMeta.displayName(Component.text("Sound Effects: ", NamedTextColor.GOLD)
-                .append(Component.text(config.isSoundEnabled() ? "ON" : "OFF",
-                        config.isSoundEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
-                .decoration(TextDecoration.ITALIC, false));
-        List<Component> soundLore = new ArrayList<>();
-        soundLore.add(Component.text("Play sound on join", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        soundLore.add(Component.text("Type: " + config.getSoundType(), NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
-        soundLore.add(Component.empty());
-        soundLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
-        soundMeta.lore(soundLore);
-        soundItem.setItemMeta(soundMeta);
-        inventory.setItem(14, soundItem);
+        // Sound Effects
+        ItemStack soundItem = createToggleItem(
+                config.isSoundEnabled(),
+                "🔊 Sound Effects",
+                "Play sound: " + config.getSoundType()
+        );
+        inventory.setItem(23, soundItem);
 
         // Delay Setting
         int delay = config.getWelcomeDelay();
         ItemStack delayItem = new ItemStack(Material.CLOCK);
         ItemMeta delayMeta = delayItem.getItemMeta();
-        delayMeta.displayName(Component.text("Message Delay", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
+        delayMeta.displayName(Component.text("⏱ Message Delay", NamedTextColor.YELLOW)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
         List<Component> delayLore = new ArrayList<>();
         delayLore.add(Component.empty());
-        delayLore.add(Component.text("Current: " + delay + " ticks (" + (delay / 20.0) + "s)", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        delayLore.add(Component.text("Current: ", NamedTextColor.GRAY)
+                .append(Component.text(delay + " ticks", NamedTextColor.GOLD))
+                .append(Component.text(" (" + (delay / 20.0) + "s)", NamedTextColor.DARK_GRAY))
+                .decoration(TextDecoration.ITALIC, false));
         delayLore.add(Component.empty());
-        delayLore.add(Component.text("Edit in config.yml", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        delayLore.add(Component.text("Edit in config.yml", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
         delayMeta.lore(delayLore);
         delayItem.setItemMeta(delayMeta);
-        inventory.setItem(16, delayItem);
+        inventory.setItem(24, delayItem);
 
-        // Info
+        // ═══════════════ ACTION BUTTONS ═══════════════
+        // Edit Messages
+        ItemStack editItem = new ItemStack(Material.WRITABLE_BOOK);
+        ItemMeta editMeta = editItem.getItemMeta();
+        editMeta.displayName(Component.text("✎ Edit Messages", NamedTextColor.GREEN)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+        List<Component> editLore = new ArrayList<>();
+        editLore.add(Component.empty());
+        editLore.add(Component.text("Edit welcome message text", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.text("directly from the GUI", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.empty());
+        editLore.add(Component.text("▶ Click to open editor", NamedTextColor.YELLOW)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+        editMeta.lore(editLore);
+        editItem.setItemMeta(editMeta);
+        inventory.setItem(40, editItem);
+
+        // Help/Info
         ItemStack infoItem = new ItemStack(Material.BOOK);
         ItemMeta infoMeta = infoItem.getItemMeta();
-        infoMeta.displayName(Component.text("Messages Configuration", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        infoMeta.displayName(Component.text("ⓘ Formatting Help", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
         List<Component> infoLore = new ArrayList<>();
         infoLore.add(Component.empty());
-        infoLore.add(Component.text("To edit actual message text,", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        infoLore.add(Component.text("edit config.yml directly.", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("MiniMessage Format:", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("<gradient:red:blue>text</gradient>", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("<rainbow>text</rainbow>", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("<bold>text</bold>", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.empty());
+        infoLore.add(Component.text("Placeholders:", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("%player%, %online%, %max%", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
         infoLore.add(Component.empty());
         infoLore.add(Component.text("Use /kwelcome preview <text>", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
         infoLore.add(Component.text("to test formatting!", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
         infoMeta.lore(infoLore);
         infoItem.setItemMeta(infoMeta);
-        inventory.setItem(31, infoItem);
+        inventory.setItem(42, infoItem);
 
         // Back button
         ItemStack backItem = new ItemStack(Material.ARROW);
         ItemMeta backMeta = backItem.getItemMeta();
-        backMeta.displayName(Component.text("« Back to Main Menu", NamedTextColor.RED).decoration(TextDecoration.ITALIC, false));
+        backMeta.displayName(Component.text("« Back to Main Menu", NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
         backItem.setItemMeta(backMeta);
         inventory.setItem(49, backItem);
 
-        // Fill empty slots
-        ItemStack filler = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
-        ItemMeta fillerMeta = filler.getItemMeta();
-        fillerMeta.displayName(Component.empty());
-        filler.setItemMeta(fillerMeta);
+        // Fill empty slots with decorative borders
+        ItemStack borderItem = new ItemStack(Material.YELLOW_STAINED_GLASS_PANE);
+        ItemMeta borderMeta = borderItem.getItemMeta();
+        borderMeta.displayName(Component.empty());
+        borderItem.setItemMeta(borderMeta);
 
-        for (int i = 0; i < 54; i++) {
-            if (inventory.getItem(i) == null) {
-                inventory.setItem(i, filler);
-            }
+        // Top and bottom borders
+        for (int i = 0; i < 9; i++) {
+            if (inventory.getItem(i) == null) inventory.setItem(i, borderItem);
+            if (i >= 45 && inventory.getItem(i) == null) inventory.setItem(i, borderItem);
         }
+
+        // Side borders and middle separators
+        int[] borderSlots = {9, 17, 18, 26, 27, 35, 36, 44, 28, 29, 30, 32, 33, 34};
+        for (int slot : borderSlots) {
+            if (inventory.getItem(slot) == null) inventory.setItem(slot, borderItem);
+        }
+    }
+
+    private ItemStack createToggleItem(boolean enabled, String name, String description) {
+        ItemStack item = new ItemStack(enabled ? Material.LIME_DYE : Material.GRAY_DYE);
+        ItemMeta meta = item.getItemMeta();
+        meta.displayName(Component.text(name, enabled ? NamedTextColor.GREEN : NamedTextColor.GRAY)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+
+        List<Component> lore = new ArrayList<>();
+        lore.add(Component.empty());
+        lore.add(Component.text(description, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.empty());
+        lore.add(Component.text("Status: ", NamedTextColor.DARK_GRAY)
+                .append(Component.text(enabled ? "ON ✓" : "OFF ✗",
+                        enabled ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.empty());
+        lore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        meta.lore(lore);
+        item.setItemMeta(meta);
+        return item;
     }
 
     public void open() {
@@ -226,7 +277,7 @@ public class WelcomeMessageGUI implements Listener {
                 gui.refreshGUI();
                 break;
 
-            case 12: // Cycle Selection Mode
+            case 16: // Cycle Selection Mode
                 gui.cycleSelectionMode();
                 gui.refreshGUI();
                 break;
@@ -236,19 +287,24 @@ public class WelcomeMessageGUI implements Listener {
                 gui.refreshGUI();
                 break;
 
-            case 22: // Toggle Title
+            case 21: // Toggle Title
                 gui.toggleConfigValue("welcome.display.title");
                 gui.refreshGUI();
                 break;
 
-            case 24: // Toggle Action Bar
+            case 22: // Toggle Action Bar
                 gui.toggleConfigValue("welcome.display.actionbar");
                 gui.refreshGUI();
                 break;
 
-            case 14: // Toggle Sound
+            case 23: // Toggle Sound
                 gui.toggleConfigValue("welcome.sound.enabled");
                 gui.refreshGUI();
+                break;
+
+            case 40: // Edit Messages
+                MessageEditGUI messageEditGUI = new MessageEditGUI(gui.plugin, gui.config, clicker, "welcome");
+                messageEditGUI.open();
                 break;
 
             case 49: // Back

@@ -37,8 +37,8 @@ public class MOTDGUI implements Listener {
         this.player = player;
 
         if (player != null) {
-            Component title = MessageFormatter.format("<gradient:aqua:blue>MOTD Configuration</gradient>");
-            this.inventory = Bukkit.createInventory(null, 27, title);
+            Component title = MessageFormatter.format("<gradient:aqua:blue>🌐 Server MOTD</gradient>");
+            this.inventory = Bukkit.createInventory(null, 45, title);
             setupItems();
         } else {
             this.inventory = null;
@@ -46,87 +46,136 @@ public class MOTDGUI implements Listener {
     }
 
     private void setupItems() {
+        // ═══════════════ HEADER ═══════════════
+        ItemStack headerItem = new ItemStack(Material.MAP);
+        ItemMeta headerMeta = headerItem.getItemMeta();
+        headerMeta.displayName(MessageFormatter.format("<gradient:aqua:blue><bold>MOTD Configuration</bold></gradient>"));
+        List<Component> headerLore = new ArrayList<>();
+        headerLore.add(Component.empty());
+        headerLore.add(Component.text("Message shown in server list", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        headerMeta.lore(headerLore);
+        headerItem.setItemMeta(headerMeta);
+        inventory.setItem(4, headerItem);
+
+        // ═══════════════ MAIN OPTIONS ═══════════════
         // Enable/Disable MOTD
         ItemStack toggleItem = new ItemStack(config.isMOTDEnabled() ? Material.LIME_DYE : Material.GRAY_DYE);
         ItemMeta toggleMeta = toggleItem.getItemMeta();
-        toggleMeta.displayName(Component.text("MOTD: ", NamedTextColor.GOLD)
-                .append(Component.text(config.isMOTDEnabled() ? "ENABLED" : "DISABLED",
-                        config.isMOTDEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
-                .decoration(TextDecoration.ITALIC, false));
+        toggleMeta.displayName(Component.text("● Server MOTD",
+                config.isMOTDEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> toggleLore = new ArrayList<>();
         toggleLore.add(Component.empty());
-        toggleLore.add(Component.text("Toggle server list MOTD", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        toggleLore.add(Component.text("Status: ", NamedTextColor.GRAY)
+                .append(Component.text(config.isMOTDEnabled() ? "ENABLED ✓" : "DISABLED ✗",
+                        config.isMOTDEnabled() ? NamedTextColor.GREEN : NamedTextColor.RED))
+                .decoration(TextDecoration.ITALIC, false));
         toggleLore.add(Component.empty());
-        toggleLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        toggleLore.add(Component.text("Click to " + (config.isMOTDEnabled() ? "disable" : "enable"),
+                NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         toggleMeta.lore(toggleLore);
         toggleItem.setItemMeta(toggleMeta);
-        inventory.setItem(10, toggleItem);
+        inventory.setItem(11, toggleItem);
 
         // Rotation Mode
         String mode = config.getMOTDRotationMode();
         ItemStack modeItem = new ItemStack(Material.COMPASS);
         ItemMeta modeMeta = modeItem.getItemMeta();
-        modeMeta.displayName(Component.text("Rotation Mode", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
+        modeMeta.displayName(Component.text("🔄 Rotation Mode", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> modeLore = new ArrayList<>();
         modeLore.add(Component.empty());
-        modeLore.add(Component.text("Current: " + mode, NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("Current: ", NamedTextColor.GRAY)
+                .append(Component.text(mode, NamedTextColor.GOLD))
+                .decoration(TextDecoration.ITALIC, false));
         modeLore.add(Component.empty());
-        modeLore.add(Component.text("RANDOM - Random MOTD", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        modeLore.add(Component.text("SEQUENTIAL - In order", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("▪ RANDOM", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("  Show random MOTD", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("▪ SEQUENTIAL", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        modeLore.add(Component.text("  Cycle in order", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
         modeLore.add(Component.empty());
         modeLore.add(Component.text("Click to toggle", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         modeMeta.lore(modeLore);
         modeItem.setItemMeta(modeMeta);
-        inventory.setItem(12, modeItem);
+        inventory.setItem(13, modeItem);
 
         // Preview Current MOTD
         ItemStack previewItem = new ItemStack(Material.SPYGLASS);
         ItemMeta previewMeta = previewItem.getItemMeta();
-        previewMeta.displayName(Component.text("Preview MOTD", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        previewMeta.displayName(Component.text("👁 Preview MOTD", NamedTextColor.YELLOW)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> previewLore = new ArrayList<>();
         previewLore.add(Component.empty());
-        previewLore.add(Component.text("View current MOTD messages", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        previewLore.add(Component.text("View all configured", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        previewLore.add(Component.text("MOTD messages", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
         previewLore.add(Component.empty());
-        previewLore.add(Component.text("Click to preview", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        previewLore.add(Component.text("Click to preview in chat", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
         previewMeta.lore(previewLore);
         previewItem.setItemMeta(previewMeta);
-        inventory.setItem(14, previewItem);
+        inventory.setItem(15, previewItem);
 
+        // ═══════════════ ACTION BUTTONS ═══════════════
         // Edit Messages Button
         ItemStack editItem = new ItemStack(Material.WRITABLE_BOOK);
         ItemMeta editMeta = editItem.getItemMeta();
-        editMeta.displayName(Component.text("Edit Messages", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false));
+        editMeta.displayName(Component.text("✎ Edit Messages", NamedTextColor.GREEN)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
 
         List<Component> editLore = new ArrayList<>();
         editLore.add(Component.empty());
         editLore.add(Component.text("Edit MOTD message text", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
-        editLore.add(Component.text("using chat-based editor", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.text("(2 lines per MOTD)", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
         editLore.add(Component.empty());
-        editLore.add(Component.text("Click to open editor", NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false));
+        editLore.add(Component.text("▶ Click to open editor", NamedTextColor.YELLOW)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
         editMeta.lore(editLore);
         editItem.setItemMeta(editMeta);
-        inventory.setItem(16, editItem);
+        inventory.setItem(30, editItem);
+
+        // Help/Info
+        ItemStack infoItem = new ItemStack(Material.BOOK);
+        ItemMeta infoMeta = infoItem.getItemMeta();
+        infoMeta.displayName(Component.text("ⓘ Formatting Help", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
+        List<Component> infoLore = new ArrayList<>();
+        infoLore.add(Component.empty());
+        infoLore.add(Component.text("💡 Tip:", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("Keep MOTD simple!", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.empty());
+        infoLore.add(Component.text("Complex formatting may", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("not display correctly", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        infoLore.add(Component.text("in the server list.", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
+        infoMeta.lore(infoLore);
+        infoItem.setItemMeta(infoMeta);
+        inventory.setItem(32, infoItem);
 
         // Back button
         ItemStack backItem = new ItemStack(Material.ARROW);
         ItemMeta backMeta = backItem.getItemMeta();
-        backMeta.displayName(Component.text("« Back to Main Menu", NamedTextColor.RED).decoration(TextDecoration.ITALIC, false));
+        backMeta.displayName(Component.text("« Back to Main Menu", NamedTextColor.RED)
+                .decoration(TextDecoration.ITALIC, false).decoration(TextDecoration.BOLD, true));
         backItem.setItemMeta(backMeta);
-        inventory.setItem(22, backItem);
+        inventory.setItem(40, backItem);
 
-        // Fill empty slots
-        ItemStack filler = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
-        ItemMeta fillerMeta = filler.getItemMeta();
-        fillerMeta.displayName(Component.empty());
-        filler.setItemMeta(fillerMeta);
+        // Fill empty slots with decorative borders
+        ItemStack borderItem = new ItemStack(Material.LIGHT_BLUE_STAINED_GLASS_PANE);
+        ItemMeta borderMeta = borderItem.getItemMeta();
+        borderMeta.displayName(Component.empty());
+        borderItem.setItemMeta(borderMeta);
 
-        for (int i = 0; i < 27; i++) {
-            if (inventory.getItem(i) == null) {
-                inventory.setItem(i, filler);
-            }
+        // Top and bottom borders
+        for (int i = 0; i < 9; i++) {
+            if (inventory.getItem(i) == null) inventory.setItem(i, borderItem);
+            if (i >= 36 && inventory.getItem(i) == null) inventory.setItem(i, borderItem);
+        }
+
+        // Side borders and middle separators
+        int[] borderSlots = {9, 17, 18, 26, 27, 35, 19, 20, 21, 23, 24, 25};
+        for (int slot : borderSlots) {
+            if (inventory.getItem(slot) == null) inventory.setItem(slot, borderItem);
         }
     }
 
@@ -163,26 +212,26 @@ public class MOTDGUI implements Listener {
         int slot = event.getSlot();
 
         switch (slot) {
-            case 10: // Toggle MOTD Enabled
+            case 11: // Toggle MOTD Enabled
                 gui.toggleConfigValue("motd.enabled");
                 gui.refreshGUI();
                 break;
 
-            case 12: // Toggle Rotation Mode
+            case 13: // Toggle Rotation Mode
                 gui.toggleRotationMode();
                 gui.refreshGUI();
                 break;
 
-            case 14: // Preview MOTD
+            case 15: // Preview MOTD
                 gui.previewMOTD(clicker);
                 break;
 
-            case 16: // Edit Messages
+            case 30: // Edit Messages
                 MessageEditGUI editGUI = new MessageEditGUI(gui.plugin, gui.config, clicker, "motd");
                 editGUI.open();
                 break;
 
-            case 22: // Back
+            case 40: // Back
                 MainGUI mainGUI = new MainGUI(gui.plugin, gui.config, clicker);
                 mainGUI.open();
                 break;
@@ -206,13 +255,13 @@ public class MOTDGUI implements Listener {
     }
 
     private void previewMOTD(Player player) {
-        player.sendMessage(Component.text("═══════════════════════════", NamedTextColor.DARK_GRAY));
-        player.sendMessage(MessageFormatter.format("<gradient:aqua:blue>MOTD Preview:</gradient>"));
+        player.sendMessage(Component.text("════════════════════════════════", NamedTextColor.DARK_GRAY));
+        player.sendMessage(MessageFormatter.format("<gradient:aqua:blue><bold>MOTD Preview</bold></gradient>"));
         player.sendMessage(Component.empty());
 
         List<?> messages = config.getConfig().getList("motd.messages");
         if (messages == null || messages.isEmpty()) {
-            player.sendMessage(Component.text("No MOTD messages configured!", NamedTextColor.RED));
+            player.sendMessage(Component.text("✗ No MOTD messages configured!", NamedTextColor.RED));
         } else {
             for (int i = 0; i < messages.size(); i++) {
                 org.bukkit.configuration.ConfigurationSection section =
@@ -222,7 +271,8 @@ public class MOTDGUI implements Listener {
                     String line1 = section.getString("line1", "");
                     String line2 = section.getString("line2", "");
 
-                    player.sendMessage(Component.text("Message " + (i + 1) + ":", NamedTextColor.GOLD));
+                    player.sendMessage(Component.text("━━━ Message " + (i + 1) + " ━━━", NamedTextColor.AQUA)
+                            .decoration(TextDecoration.BOLD, true));
 
                     if (!line1.isEmpty()) {
                         player.sendMessage(MessageFormatter.format(line1, player));
@@ -236,7 +286,8 @@ public class MOTDGUI implements Listener {
             }
         }
 
-        player.sendMessage(Component.text("═══════════════════════════", NamedTextColor.DARK_GRAY));
+        player.sendMessage(Component.text("Mode: " + config.getMOTDRotationMode(), NamedTextColor.GRAY));
+        player.sendMessage(Component.text("════════════════════════════════", NamedTextColor.DARK_GRAY));
     }
 
     private void refreshGUI() {
